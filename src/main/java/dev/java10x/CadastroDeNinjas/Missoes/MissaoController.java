@@ -3,7 +3,7 @@ package dev.java10x.CadastroDeNinjas.Missoes;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/missao")
+@RequestMapping("missao")
 public class MissaoController {
 
     @PostMapping("/criar")

@@ -1,10 +1,16 @@
 package dev.java10x.CadastroDeNinjas.Ninjas;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping
+@RequestMapping("ninjas")
 public class NinjaController {
+
+    @Autowired
+    private NinjaService ninjaService;
 
     //Adicionar ninja (CREATE)
     @PostMapping("/criar")
@@ -15,7 +21,8 @@ public class NinjaController {
     //Mostrar todos os ninjas (READ)
     @GetMapping("/todos")
     public String mostrarTodosOsNinjas(){
-        return "Todos";
+        List<NinjaModel> ninjas = ninjaService.listarNinjas();
+        return ninjas.toString();
     }
 
     //Mostrar ninja por id (READ)
