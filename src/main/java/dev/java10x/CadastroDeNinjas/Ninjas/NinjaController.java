@@ -20,15 +20,14 @@ public class NinjaController {
 
     //Mostrar todos os ninjas (READ)
     @GetMapping("/todos")
-    public String mostrarTodosOsNinjas(){
-        List<NinjaModel> ninjas = ninjaService.listarNinjas();
-        return ninjas.toString();
+    public List<NinjaModel> mostrarTodosOsNinjas(){
+        return ninjaService.listarNinjas();
     }
 
     //Mostrar ninja por id (READ)
-    @GetMapping("/todosId")
-    public String mostrarNinjaPorId(){
-        return "Ninja por id";
+    @GetMapping("/listar/{id}")
+    public NinjaModel mostrarNinjaPorId(@PathVariable Long id){
+        return ninjaService.listarNinjaPorId(id);
     }
 
     //Alterar dados dos ninjas (UPDATE)

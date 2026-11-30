@@ -2,7 +2,6 @@ package dev.java10x.CadastroDeNinjas.Ninjas;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class NinjaService {
@@ -10,9 +9,7 @@ public class NinjaService {
     @Autowired
     private NinjaRepository ninjaRepository;
 
-    public List<NinjaModel>  listarNinjas() {
-        return ninjaRepository.findAll();
-    }
+    public List<NinjaModel>  listarNinjas() { return ninjaRepository.findAll(); }
 
     public NinjaModel listarNinjaPorId(Long id){
         return ninjaRepository.findById(id).orElse(null);
