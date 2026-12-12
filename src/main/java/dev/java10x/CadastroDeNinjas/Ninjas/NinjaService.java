@@ -9,6 +9,8 @@ public class NinjaService {
 
     @Autowired
     private NinjaRepository ninjaRepository;
+    @Autowired
+    private NinjaMapper  ninjaMapper;
 
     public List<NinjaModel>  listarNinjas() { return ninjaRepository.findAll(); }
 
@@ -16,8 +18,10 @@ public class NinjaService {
         return ninjaRepository.findById(id).orElse(null);
     }
 
-    public NinjaModel cadastrarNinja(NinjaModel ninja){
-        return ninjaRepository.save(ninja);
+    public NinjaDTO cadastrarNinja(NinjaDTO ninjaDto){
+        NinjaModel ninja = new ninjaMapper.map(ninjaDto);
+        ninja = ninjaRepository.save(ninja);
+        return ninjaMapper.map(ninja);
     }
 
     public void deletarNinjaPorId(Long id) {
