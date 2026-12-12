@@ -1,35 +1,51 @@
 package dev.java10x.CadastroDeNinjas.Ninjas;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
+@Service
 public class NinjaService {
 
     @Autowired
     private NinjaRepository ninjaRepository;
+    @Autowired
+    private NinjaMapper  ninjaMapper;
 
-    public List<NinjaModel>  listarNinjas() { return ninjaRepository.findAll(); }
-
-    public NinjaModel listarNinjaPorId(Long id){
-        return ninjaRepository.findById(id).orElse(null);
+    public List<NinjaDTO>  listarNinjas() {
+        List<NinjaModel>  ninjas = ninjaRepository.findAll();
+        return ninjas.stream()
+                .map(ninjaMapper::map)
+                .collect(Collectors.toList());
     }
 
-    public NinjaModel cadastrarNinja(NinjaModel ninja){
-        return ninjaRepository.save(ninja);
+    public NinjaDTO listarNinjaPorId(Long id){
+        Optional<NinjaModel>  ninja = ninjaRepository.findById(id);
+        return  ninja.map(ninjaMapper::map)
+                .orElse(null);
+    }
+
+    public NinjaDTO cadastrarNinja(NinjaDTO ninjaDto){
+        NinjaModel ninja = new ninjaMapper.map(ninjaDto);
+        ninja = ninjaRepository.save(ninja);
+        return ninjaMapper.map(ninja);
     }
 
     public void deletarNinjaPorId(Long id) {
         ninjaRepository.deleteById(id);
     }
 
-    public NinjaModel atualizarNinja(Long id, NinjaModel ninjaAtualizado){
-        if(ninjaRepository.existsById(id)){
-            ninjaAtualizado.setId(id);
-            return ninjaRepository.save(ninjaAtualizado);
-        }
+    public NinjaDTO atualizarNinja(Long id, NinjaDTO ninjaDTO){
+       Optional<NinjaModel>  ninjaExistente = ninjaRepository.findById(id);
+       if (ninjaExistente.isPresent()) {
+           NinjaModel ninjaAtualizado = ninjaMapper.map(ninjaDTO);
+           ninjaAtualizado.setId(id);
+           NinjaModel ninjaSalvo = ninjaRepository.save(ninjaAtualizado);
+           return ninjaMapper.map(ninjaSalvo);
+       }
         return null;
-
     }
 }
