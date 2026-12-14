@@ -11,8 +11,11 @@ import java.util.List;
 @RequestMapping("ninjas")
 public class NinjaController {
 
-    @Autowired
-    private NinjaService ninjaService;
+    private final NinjaService ninjaService;
+
+    public NinjaController(NinjaService ninjaService) {
+        this.ninjaService = ninjaService;
+    }
 
     //Adicionar ninja (CREATE)
     @PostMapping("/criar")

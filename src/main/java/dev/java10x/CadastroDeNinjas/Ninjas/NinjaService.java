@@ -1,6 +1,5 @@
 package dev.java10x.CadastroDeNinjas.Ninjas;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,10 +9,13 @@ import java.util.stream.Collectors;
 @Service
 public class NinjaService {
 
-    @Autowired
-    private NinjaRepository ninjaRepository;
-    @Autowired
-    private NinjaMapper  ninjaMapper;
+    private final NinjaRepository ninjaRepository;
+    private final NinjaMapper  ninjaMapper;
+
+    public NinjaService(NinjaRepository ninjaRepository, NinjaMapper ninjaMapper) {
+        this.ninjaRepository = ninjaRepository;
+        this.ninjaMapper = ninjaMapper;
+    }
 
     public List<NinjaDTO>  listarNinjas() {
         List<NinjaModel>  ninjas = ninjaRepository.findAll();
@@ -29,7 +31,7 @@ public class NinjaService {
     }
 
     public NinjaDTO cadastrarNinja(NinjaDTO ninjaDto){
-        NinjaModel ninja = new ninjaMapper.map(ninjaDto);
+        NinjaModel ninja = ninjaMapper.map(ninjaDto);
         ninja = ninjaRepository.save(ninja);
         return ninjaMapper.map(ninja);
     }
