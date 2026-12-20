@@ -1,9 +1,9 @@
 package dev.java10x.CadastroDeNinjas.Ninjas;
 
+import dev.java10x.CadastroDeNinjas.exception.NinjaNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,9 +25,8 @@ public class NinjaService {
     }
 
     public NinjaDTO listarNinjaPorId(Long id){
-        Optional<NinjaModel>  ninja = ninjaRepository.findById(id);
-        return  ninja.map(ninjaMapper::map)
-                .orElse(null);
+        NinjaModel ninja = buscarNinjaPorId(id);
+        return ninjaMapper.map(ninja);
     }
 
     public NinjaDTO cadastrarNinja(NinjaDTO ninjaDto){
@@ -37,17 +36,20 @@ public class NinjaService {
     }
 
     public void deletarNinjaPorId(Long id) {
-        ninjaRepository.deleteById(id);
+        NinjaModel ninja = buscarNinjaPorId(id);
+        ninjaRepository.delete(ninja);
     }
 
     public NinjaDTO atualizarNinja(Long id, NinjaDTO ninjaDTO){
-       Optional<NinjaModel>  ninjaExistente = ninjaRepository.findById(id);
-       if (ninjaExistente.isPresent()) {
-           NinjaModel ninjaAtualizado = ninjaMapper.map(ninjaDTO);
-           ninjaAtualizado.setId(id);
-           NinjaModel ninjaSalvo = ninjaRepository.save(ninjaAtualizado);
-           return ninjaMapper.map(ninjaSalvo);
-       }
-        return null;
+       NinjaModel ninjaExistente = buscarNinjaPorId(id);
+       NinjaModel ninjaAtualizado = ninjaMapper.map(ninjaDTO);
+       ninjaAtualizado.setId(ninjaExistente.getId());
+       NinjaModel ninjaSalvo = ninjaRepository.save(ninjaAtualizado);
+       return ninjaMapper.map(ninjaSalvo);
+    }
+
+    private NinjaModel buscarNinjaPorId(Long id) {
+        return ninjaRepository.findById(id)
+                .orElseThrow(() -> new NinjaNotFoundException(id));
     }
 }

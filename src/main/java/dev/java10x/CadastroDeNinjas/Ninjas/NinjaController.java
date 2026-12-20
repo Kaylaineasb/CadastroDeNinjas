@@ -68,13 +68,7 @@ public class NinjaController {
             @PathVariable Long id
     ) {
         NinjaDTO ninja = ninjaService.listarNinjaPorId(id);
-
-        if (ninja != null) {
-            return ResponseEntity.ok(ninja.toString());
-        }
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body("Ninja com o id " + id + " não existe nos nossos registros");
+        return ResponseEntity.ok(ninja.toString());
     }
 
     @PutMapping("/atualizar/{id}")
@@ -94,13 +88,7 @@ public class NinjaController {
             @RequestBody NinjaDTO ninjaAtualizado
     ) {
         NinjaDTO ninja = ninjaService.atualizarNinja(id, ninjaAtualizado);
-
-        if (ninja != null) {
-            return ResponseEntity.ok(ninja.toString());
-        }
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body("Ninja com o id " + id + " não existe nos nossos registros");
+        return ResponseEntity.ok(ninja.toString());
     }
 
     @DeleteMapping("/deletar/{id}")
@@ -116,13 +104,7 @@ public class NinjaController {
             @Parameter(description = "ID do ninja a ser deletado", example = "1")
             @PathVariable Long id
     ) {
-        if (ninjaService.listarNinjaPorId(id) != null) {
-            ninjaService.deletarNinjaPorId(id);
-
-            return ResponseEntity.ok("Ninja deletado com sucesso");
-        }
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body("Ninja com o id " + id + " não encontrado");
+        ninjaService.deletarNinjaPorId(id);
+        return ResponseEntity.ok("Ninja deletado com sucesso");
     }
 }

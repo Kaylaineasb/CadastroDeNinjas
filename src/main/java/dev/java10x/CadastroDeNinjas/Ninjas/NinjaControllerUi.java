@@ -1,11 +1,13 @@
 package dev.java10x.CadastroDeNinjas.Ninjas;
 
+import dev.java10x.CadastroDeNinjas.exception.NinjaNotFoundException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
@@ -38,11 +40,6 @@ public class NinjaControllerUi {
     @GetMapping("/listar/{id}")
     public String mostrarNinjaPorId(@PathVariable Long id, Model model) {
         NinjaDTO ninja = ninjaService.listarNinjaPorId(id);
-
-        if (ninja == null) {
-            return "redirect:/ninjas/ui/listar";
-        }
-
         model.addAttribute("ninja", ninja);
         return "detalhesninja";
     }
@@ -50,11 +47,6 @@ public class NinjaControllerUi {
     @GetMapping("/alterar/{id}")
     public String mostrarFormularioAlterar(@PathVariable Long id, Model model) {
         NinjaDTO ninja = ninjaService.listarNinjaPorId(id);
-
-        if (ninja == null) {
-            return "redirect:/ninjas/ui/listar";
-        }
-
         model.addAttribute("ninja", ninja);
         return "alterarNinja";
     }
@@ -79,6 +71,11 @@ public class NinjaControllerUi {
     public String cadastrarNinja(@ModelAttribute NinjaDTO ninjaDTO) {
         ninjaService.cadastrarNinja(ninjaDTO);
 
+        return "redirect:/ninjas/ui/listar";
+    }
+
+    @ExceptionHandler(NinjaNotFoundException.class)
+    public String handleNinjaNotFound() {
         return "redirect:/ninjas/ui/listar";
     }
 }
